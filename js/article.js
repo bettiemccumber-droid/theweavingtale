@@ -5,13 +5,16 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+/** @type {Record<string, string>} */
+const LEGACY_ARTICLE_SLUGS = {
+    'post-fvz18o': 'luxury-home-holiday-lunch-jp'
+};
+
 /**
- * Slug from ?slug= or /article/:slug (Vercel rewrite).
+ * Slug from /article/:slug first; ?slug= only on article.html without a path slug.
  * @returns {string}
  */
 function resolveArticleSlugFromLocation() {
-    const fromQuery = (new URLSearchParams(window.location.search).get('slug') || '').trim();
-    if (fromQuery) return fromQuery;
     const match = window.location.pathname.match(/^\/article\/([^/]+)\/?$/i);
     if (match && match[1]) {
         try {
@@ -20,16 +23,39 @@ function resolveArticleSlugFromLocation() {
             return match[1].trim();
         }
     }
-    return '';
+    const fromQuery = (new URLSearchParams(window.location.search).get('slug') || '').trim();
+    return fromQuery;
+}
+
+/**
+ * Drop stale ?slug= when the canonical slug is already in /article/:slug.
+ */
+function stripRedundantSlugQuery() {
+    const pathSlug = resolveArticleSlugFromLocation();
+    if (!pathSlug || !window.location.pathname.match(/^\/article\/[^/]+\/?$/i)) return;
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has('slug')) return;
+    params.delete('slug');
+    const query = params.toString();
+    const next = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
+    history.replaceState(null, '', next);
 }
 
 /**
  * Resolve article by slug or id. Static content wins; otherwise load from API.
  */
 async function initArticlePage() {
+    stripRedundantSlugQuery();
+
     const urlParams = new URLSearchParams(window.location.search);
-    const slug = resolveArticleSlugFromLocation();
+    let slug = resolveArticleSlugFromLocation();
     const articleId = parseInt(urlParams.get('id'), 10);
+
+    const legacyTarget = LEGACY_ARTICLE_SLUGS[slug];
+    if (legacyTarget) {
+        window.location.replace('/article/' + encodeURIComponent(legacyTarget));
+        return;
+    }
 
     await loadPublishedPosts();
 

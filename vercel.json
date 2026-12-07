@@ -19,6 +19,18 @@
       ],
       "destination": "/article/luxury-home-holiday-lunch-jp",
       "permanent": true
+    },
+    {
+      "source": "/article/luxury-home-holiday-lunch-jp",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "post-fvz18o"
+        }
+      ],
+      "destination": "/article/luxury-home-holiday-lunch-jp",
+      "permanent": true
     }
   ],
   "functions": {
