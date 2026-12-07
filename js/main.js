@@ -80,8 +80,8 @@ function renderHomepageArticles() {
     if (latestGrid) {
         const latestArticles = sorted.slice(0, 6);
         latestGrid.innerHTML = latestArticles.map(article => `
-            <article class="post-card">
-                <img src="${article.image}" alt="${article.title}">
+            <article class="post-card${isSponsoredArticle(article) ? ' post-card--sponsored' : ''}">
+                ${articleCardMedia(article)}
                 <div class="card-content">
                     <span class="category">${article.category}</span>
                     <h3>${article.title}</h3>
@@ -96,8 +96,8 @@ function renderHomepageArticles() {
     if (techPosts) {
         const techArticles = sorted.filter(a => a.category === 'Technology').slice(0, 3);
         techPosts.innerHTML = techArticles.map(article => `
-            <article class="compact-card">
-                <img src="${article.image}" alt="${article.title}">
+            <article class="compact-card${isSponsoredArticle(article) ? ' post-card--sponsored' : ''}">
+                ${articleCardMedia(article)}
                 <div class="card-content">
                     <span class="category">${article.category}</span>
                     <h4><a href="${articleHref(article)}">${article.title}</a></h4>
@@ -111,8 +111,8 @@ function renderHomepageArticles() {
     if (fashionPosts) {
         const fashionArticles = sorted.filter(a => a.category === 'Fashion').slice(0, 3);
         fashionPosts.innerHTML = fashionArticles.map(article => `
-            <article class="compact-card">
-                <img src="${article.image}" alt="${article.title}">
+            <article class="compact-card${isSponsoredArticle(article) ? ' post-card--sponsored' : ''}">
+                ${articleCardMedia(article)}
                 <div class="card-content">
                     <span class="category">${article.category}</span>
                     <h4><a href="${articleHref(article)}">${article.title}</a></h4>
@@ -129,7 +129,7 @@ function renderHomepageArticles() {
             <div class="post-item">
                 <img src="${article.image}" alt="${article.title}">
                 <div>
-                    <h4><a href="${articleHref(article)}">${article.title}</a></h4>
+                    <h4>${sponsoredPrBadge(article)}<a href="${articleHref(article)}">${article.title}</a></h4>
                     <p class="meta"><i class="far fa-calendar"></i> ${formatDate(article.date)}</p>
                 </div>
             </div>

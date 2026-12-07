@@ -403,8 +403,42 @@ function publishedListFields(post) {
     date: post.date,
     image: post.image || "",
     excerpt: post.excerpt || "",
-    content: typeof post.content === "string" ? post.content : ""
+    content: typeof post.content === "string" ? post.content : "",
+    merchantName: typeof post.merchantName === "string" ? post.merchantName.trim() : ""
   };
+}
+
+/**
+ * Whether the article is a sponsored / affiliate API post.
+ * @param {{ merchantName?: string }} article
+ * @returns {boolean}
+ */
+function isSponsoredArticle(article) {
+  return !!(article && String(article.merchantName || "").trim());
+}
+
+/**
+ * PR badge for list cards (AccessTrade / affiliate disclosure).
+ * @param {{ merchantName?: string }} article
+ * @returns {string}
+ */
+function sponsoredPrBadge(article) {
+  if (!isSponsoredArticle(article)) return "";
+  return '<span class="card-pr-badge" aria-label="広告・PR">PR</span>';
+}
+
+/**
+ * Card thumbnail with optional PR overlay.
+ * @param {{ image?: string, title?: string, merchantName?: string }} article
+ * @returns {string}
+ */
+function articleCardMedia(article) {
+  const image = article.image || "";
+  const title = article.title || "";
+  return (
+    `<div class="post-card-media">${sponsoredPrBadge(article)}` +
+    `<img src="${image}" alt="${title}"></div>`
+  );
 }
 
 /**
