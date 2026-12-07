@@ -76,7 +76,9 @@ export default async function handler(req, res) {
       category: typeof post.category === "string" ? post.category : "",
       date: typeof post.date === "string" ? post.date : "",
       author: typeof post.author === "string" ? post.author : "",
-      slug: typeof post.slug === "string" ? post.slug : slug
+      slug: typeof post.slug === "string" ? post.slug : slug,
+      merchantName: typeof post.merchantName === "string" ? post.merchantName : "",
+      merchantUrl: typeof post.merchantUrl === "string" ? post.merchantUrl : ""
     });
   } catch (error) {
     console.error("Could not read article body", error);

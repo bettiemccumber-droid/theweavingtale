@@ -738,6 +738,24 @@ a {
     margin-bottom: 10px;
 }
 
+/** PR / sponsored disclosure (AccessTrade & affiliate articles) */
+.article-content .affiliate-disclosure,
+.affiliate-disclosure {
+    margin: 0 0 1.25rem;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #e2d5c4;
+    background: #faf6f0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #4a4035;
+}
+
+.article-content .affiliate-disclosure strong,
+.affiliate-disclosure strong {
+    color: #8a4b12;
+}
+
 /** In-body affiliate and editorial links (published API articles) */
 .article-content a {
     color: var(--accent-color);

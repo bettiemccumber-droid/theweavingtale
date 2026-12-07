@@ -32,6 +32,10 @@ async function initArticlePage() {
         }
 
         if (remote && remote.bodyHtml) {
+            const bodyWithDisclosure = prependAffiliateDisclosure(
+                remote.bodyHtml,
+                remote.merchantName
+            );
             if (!article) {
                 article = {
                     id: Date.now(),
@@ -41,12 +45,13 @@ async function initArticlePage() {
                     date: remote.date || '',
                     image: remote.image || '',
                     excerpt: remote.excerpt || '',
-                    content: remote.bodyHtml,
-                    images: Array.isArray(remote.images) ? remote.images : []
+                    content: bodyWithDisclosure,
+                    images: Array.isArray(remote.images) ? remote.images : [],
+                    merchantName: remote.merchantName || ''
                 };
                 articles.push(article);
             } else {
-                article.content = remote.bodyHtml;
+                article.content = bodyWithDisclosure;
                 if (!article.image && remote.image) article.image = remote.image;
                 if (!article.title && remote.title) article.title = remote.title;
                 if (!article.excerpt && remote.excerpt) article.excerpt = remote.excerpt;
@@ -65,6 +70,30 @@ async function initArticlePage() {
     // For static articles opened by id that also have slug content already inline
     updateSEOTags(article);
     renderArticle(article);
+}
+
+/**
+ * PR/AD disclosure for API-published sponsored posts.
+ * @param {string} bodyHtml
+ * @param {string} [merchantName]
+ * @returns {string}
+ */
+function prependAffiliateDisclosure(bodyHtml, merchantName) {
+    const name = (merchantName || '').trim();
+    if (!name) return bodyHtml;
+    if (bodyHtml.includes('affiliate-disclosure')) return bodyHtml;
+    const safe = name
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+  return (
+        `<aside class="affiliate-disclosure" role="note" aria-label="広告表記">` +
+        `<p><strong>【PR】広告（Sponsored）</strong> — 本記事は広告・プロモーションです。` +
+        `${safe}に関する紹介内容を含みます。リンクからのご購入により、当サイトに報酬が発生する場合があります。` +
+        `価格・在庫・キャンペーン条件は各公式ページでご確認ください。</p></aside>` +
+        bodyHtml
+    );
 }
 
 /**
