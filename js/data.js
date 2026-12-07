@@ -404,17 +404,18 @@ function publishedListFields(post) {
     image: post.image || "",
     excerpt: post.excerpt || "",
     content: typeof post.content === "string" ? post.content : "",
-    merchantName: typeof post.merchantName === "string" ? post.merchantName.trim() : ""
+    merchantName: typeof post.merchantName === "string" ? post.merchantName.trim() : "",
+    prDisclosure: post.prDisclosure === true
   };
 }
 
 /**
- * Whether the article is a sponsored / affiliate API post.
- * @param {{ merchantName?: string }} article
+ * Whether to show PR badge / disclosure (explicit flag only; merchantName alone is not enough).
+ * @param {{ prDisclosure?: boolean }} article
  * @returns {boolean}
  */
 function isSponsoredArticle(article) {
-  return !!(article && String(article.merchantName || "").trim());
+  return !!(article && article.prDisclosure === true);
 }
 
 /**

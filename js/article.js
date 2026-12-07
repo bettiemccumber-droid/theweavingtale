@@ -34,7 +34,8 @@ async function initArticlePage() {
         if (remote && remote.bodyHtml) {
             const bodyWithDisclosure = prependAffiliateDisclosure(
                 remote.bodyHtml,
-                remote.merchantName
+                remote.merchantName,
+                remote.prDisclosure === true
             );
             if (!article) {
                 article = {
@@ -76,9 +77,11 @@ async function initArticlePage() {
  * PR/AD disclosure for API-published sponsored posts.
  * @param {string} bodyHtml
  * @param {string} [merchantName]
+ * @param {boolean} [prDisclosure]
  * @returns {string}
  */
-function prependAffiliateDisclosure(bodyHtml, merchantName) {
+function prependAffiliateDisclosure(bodyHtml, merchantName, prDisclosure) {
+    if (!prDisclosure) return bodyHtml;
     const name = (merchantName || '').trim();
     if (!name) return bodyHtml;
     if (bodyHtml.includes('affiliate-disclosure')) return bodyHtml;
