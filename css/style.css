@@ -738,6 +738,61 @@ a {
     margin-bottom: 10px;
 }
 
+/** In-body affiliate and editorial links (published API articles) */
+.article-content a {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+}
+
+.article-content a:hover {
+    color: var(--secondary-color);
+}
+
+.article-content a.link--affiliate {
+    color: #c45a11;
+    font-weight: 600;
+    text-decoration-thickness: 2px;
+}
+
+.article-content a.link--soft {
+    color: #2563a8;
+    text-decoration-style: dotted;
+    font-weight: 400;
+}
+
+.article-content a.link--emphasis {
+    color: var(--primary-color);
+    background: linear-gradient(transparent 60%, rgba(52, 152, 219, 0.25) 0);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.article-content a.link--cta {
+    display: inline-block;
+    margin: 0.35rem 0;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: #1f1f1f;
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.article-content a.link--cta:hover {
+    background: var(--secondary-color);
+    color: #fff !important;
+}
+
+.article-content a.link--quiet {
+    color: #5c6b7a;
+    font-size: 0.98rem;
+    text-decoration: underline wavy;
+    font-weight: 400;
+}
+
 .share-section {
     margin: 50px 0;
     padding: 30px;
