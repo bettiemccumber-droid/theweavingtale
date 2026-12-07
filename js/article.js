@@ -6,11 +6,29 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 /**
+ * Slug from ?slug= or /article/:slug (Vercel rewrite).
+ * @returns {string}
+ */
+function resolveArticleSlugFromLocation() {
+    const fromQuery = (new URLSearchParams(window.location.search).get('slug') || '').trim();
+    if (fromQuery) return fromQuery;
+    const match = window.location.pathname.match(/^\/article\/([^/]+)\/?$/i);
+    if (match && match[1]) {
+        try {
+            return decodeURIComponent(match[1]).trim();
+        } catch (error) {
+            return match[1].trim();
+        }
+    }
+    return '';
+}
+
+/**
  * Resolve article by slug or id. Static content wins; otherwise load from API.
  */
 async function initArticlePage() {
     const urlParams = new URLSearchParams(window.location.search);
-    const slug = (urlParams.get('slug') || '').trim();
+    const slug = resolveArticleSlugFromLocation();
     const articleId = parseInt(urlParams.get('id'), 10);
 
     await loadPublishedPosts();
@@ -198,7 +216,12 @@ function updateSEOTags(article) {
 
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-        canonical.href = window.location.href;
+        if (article.slug) {
+            canonical.href =
+                'https://www.theweavingtale.top/article/' + encodeURIComponent(article.slug);
+        } else {
+            canonical.href = window.location.href;
+        }
     }
 
     addArticleStructuredData(article);

@@ -1,6 +1,26 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/article/:slug",
+      "destination": "/article.html?slug=:slug"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "post-fvz18o"
+        }
+      ],
+      "destination": "/article/luxury-home-holiday-lunch-jp",
+      "permanent": true
+    }
+  ],
   "functions": {
     "api/posts/index.js": {
       "includeFiles": "js/data.js"

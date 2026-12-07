@@ -383,7 +383,7 @@ const categories = [
  */
 function articleHref(article) {
   if (article && typeof article.slug === "string" && article.slug) {
-    return "article.html?slug=" + encodeURIComponent(article.slug);
+    return "/article/" + encodeURIComponent(article.slug);
   }
   return "article.html?id=" + encodeURIComponent(String(article && article.id != null ? article.id : ""));
 }

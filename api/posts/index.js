@@ -3,6 +3,7 @@ import {
   articleUrl,
   parsePublishBody,
   serverDate,
+  normalizePublishSlug,
   slugifyTitle,
   toPublicPost,
   toStoredPost,
@@ -72,7 +73,9 @@ export default async function handler(req, res) {
 
   try {
     const saved = await appendPublishedPost((taken) => {
-      const slug = uniqueSlug(slugifyTitle(parsed.value.title), taken);
+      const base =
+        normalizePublishSlug(parsed.value.slug) || slugifyTitle(parsed.value.title);
+      const slug = uniqueSlug(base, taken);
       return toStoredPost(parsed.value, slug, Date.now(), serverDate());
     });
     sendJson(res, 200, {

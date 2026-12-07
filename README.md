@@ -21,7 +21,7 @@ Content-Type: application/json
 Authorization: Bearer <PUBLISH_TOKEN>
 ```
 
-Body fields: `title`, `excerpt`, `category`, `image`, `images`, `bodyHtml`, `merchantName`, `merchantUrl`, `mid`, `trackUrl`, `author`, optional `prDisclosure` (boolean — when `true`, shows PR on list cards and article disclosure; `merchantName` alone does not). `title` and `bodyHtml` are required.
+Body fields: `title`, `excerpt`, `category`, `image`, `images`, `bodyHtml`, `merchantName`, `merchantUrl`, `mid`, `trackUrl`, `author`, optional `slug` (English kebab-case URL path under `/article/...`), optional `prDisclosure` (boolean — when `true`, shows PR on list cards and article disclosure; `merchantName` alone does not). `title` and `bodyHtml` are required.
 
 Success `200`:
 
